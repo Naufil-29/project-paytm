@@ -45,12 +45,13 @@ userRouter.post("/signup", async (req, res) => {
         balance: 1 + Math.random() * 10000
     })
 
-    // const token = jwt.sign({ 
-    //     userId
-    // }, JWT_SECRET);
+    const token = jwt.sign({ 
+        userId
+    }, JWT_SECRET);
 
     res.status(200).json({ 
         Msg: "User created successfully",
+        token: token
         
     })
 });
@@ -115,25 +116,21 @@ userRouter.put("/", authMiddleware, async (req, res) => {
     })
 });
 
-userRouter.get("bulk", async (req, res) => { 
-    const filter = req.body.filter || "";
+userRouter.get("/bulk", async (req, res) => { 
+    const filter = req.query.filter || "";
 
     const users = await User.find({ 
-        $or:[{ 
-            first_name:{ 
-                "$regex": filter
-            },
-            last_name:{ 
-                "$regex": filter
-            }
-        }]
+        $or:[ 
+            {first_name: {$regex: filter, $options: "i"} },
+            {last_name:  {$regex: filter, $options: "i"} }
+        ]
     })
 
     res.json({ 
         user:users.map(user => ({ 
            username: user.username,
-            firstName: user.firstName,
-            lastName: user.lastName,
+            first_name: user.first_name,
+            last_name: user.last_name,
             _id: user._id
         }))
     })

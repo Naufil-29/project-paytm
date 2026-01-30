@@ -2,7 +2,7 @@ import { Routes, BrowserRouter, Route } from "react-router-dom"
 import { Signup } from "./pages/Signup"
 import { Signin } from "./pages/Signin"
 import { Dashboard } from "./pages/Dashboard"
-import { Sendmoney } from "./pages/SendMoney"
+import { Sendmoney } from "./pages/Sendmoney"
 function App() {
 
   return (
